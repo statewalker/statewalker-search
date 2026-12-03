@@ -14,11 +14,11 @@ An indexer needs text, while documents arrive as PDF, Office files or HTML. Each
 pnpm add @statewalker/content-extractors
 ```
 
-| Import | Gives |
-| --- | --- |
-| `@statewalker/content-extractors` | Everything below. |
-| `@statewalker/content-extractors/extractors` | The extractors and `createDefaultRegistry` only. |
-| `@statewalker/content-extractors/types` | `ContentExtractor`, `ContentNormalizer` (types only). |
+| Import                                       | Gives                                                 |
+| -------------------------------------------- | ----------------------------------------------------- |
+| `@statewalker/content-extractors`            | Everything below.                                     |
+| `@statewalker/content-extractors/extractors` | The extractors and `createDefaultRegistry` only.      |
+| `@statewalker/content-extractors/types`      | `ContentExtractor`, `ContentNormalizer` (types only). |
 
 - `createDefaultRegistry(limits?)` — registry for `*.md`, `*.markdown`, `*.txt`, `*.html`, `*.htm`, `*.pdf`, `*.docx`, `*.docm`, `*.xlsx`; `limits` (`{ maxBytes?, maxUncompressedBytes? }`) applies to every extractor in it.
 - `ExtractorRegistry` — `registerByPattern(pattern, extractor)`, `registerByMime(mime, extractor)`, `getByPath(path)`, `getByMime(mime)`, `get(path, mime?)`.
@@ -52,7 +52,11 @@ const text = await extract?.(response.body as AsyncIterable<Uint8Array>);
 Route files without an extension by MIME type:
 
 ```ts
-import { createDefaultRegistry, htmlExtractor, pdfExtractor } from "@statewalker/content-extractors";
+import {
+  createDefaultRegistry,
+  htmlExtractor,
+  pdfExtractor,
+} from "@statewalker/content-extractors";
 
 const registry = createDefaultRegistry();
 registry.registerByMime("application/pdf", pdfExtractor);
@@ -85,13 +89,13 @@ markdownToHtml("<b>x</b>"); // "<p>&lt;b&gt;x&lt;/b&gt;</p>\n": raw HTML is esca
 
 ### What each format produces
 
-| Format | Parser | Output |
-| --- | --- | --- |
-| PDF | `unpdf` | `## Page N` section per non-empty page |
-| DOCX, DOCM | `mammoth` to HTML, then `htmlToMarkdown` | Markdown with headings, lists, tables |
-| XLSX | `exceljs` | `## <sheet name>` and a Markdown table per sheet; first row is the header; pipes in cells escaped, line breaks as spaces |
-| HTML | `turndown` + GFM plugin | ATX headings, fenced code, GFM tables; `<script>`, `<style>`, `<noscript>`, `<template>` dropped |
-| Markdown, text | none | UTF-8 decoded text as-is |
+| Format         | Parser                                   | Output                                                                                                                   |
+| -------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| PDF            | `unpdf`                                  | `## Page N` section per non-empty page                                                                                   |
+| DOCX, DOCM     | `mammoth` to HTML, then `htmlToMarkdown` | Markdown with headings, lists, tables                                                                                    |
+| XLSX           | `exceljs`                                | `## <sheet name>` and a Markdown table per sheet; first row is the header; pipes in cells escaped, line breaks as spaces |
+| HTML           | `turndown` + GFM plugin                  | ATX headings, fenced code, GFM tables; `<script>`, `<style>`, `<noscript>`, `<template>` dropped                         |
+| Markdown, text | none                                     | UTF-8 decoded text as-is                                                                                                 |
 
 ### Input size limits
 

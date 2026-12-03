@@ -53,9 +53,9 @@ const index = await indexer.createIndex(params);
 const fts = newFullTextAccess("q");
 const vec = newVectorAccess("semantic");
 await fts.get(index).addDocument([{ path: "/docs/a", blockId: "1", content: "hello world" }]);
-await vec.get(index).addDocument([
-  { path: "/docs/a", blockId: "1", embedding: await embed("hello world") },
-]);
+await vec
+  .get(index)
+  .addDocument([{ path: "/docs/a", blockId: "1", embedding: await embed("hello world") }]);
 
 const request = { topK: 10 };
 fts.setQuery(request, { queries: ["hello"], paths: ["/docs/"] });

@@ -40,9 +40,9 @@ setNgramConfig(params, "grep", {}); // backend picks the store
 
 // `indexer` is a backend that handles type "ngram"; `index` came from it.
 const ngram = newNgramAccess("grep");
-await ngram.get(index).addDocument([
-  { path: "/src/a.ts", blockId: "0", content: "const x = fooBar(1); // TODO: fix" },
-]);
+await ngram
+  .get(index)
+  .addDocument([{ path: "/src/a.ts", blockId: "0", content: "const x = fooBar(1); // TODO: fix" }]);
 
 const { hits, truncated } = await grep(index, "grep", "TODO:");
 // hits[0] -> { path: "/src/a.ts", blockId: "0", score: 1, count: 1,

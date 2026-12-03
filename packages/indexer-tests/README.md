@@ -14,17 +14,17 @@ All backends must behave the same through the `Indexer` / `Index` contract: regi
 
 Add as a dev dependency inside this workspace: `"@statewalker/indexer-tests": "workspace:^"`. It needs `vitest` (peer dependency). Its `exports` point at TypeScript sources, which Vitest loads directly.
 
-| Export | Checks |
-| --- | --- |
-| `runKernelConformanceSuite(name, { factory, primaryConfig, secondaryConfig })` | Binding registry, create/get/delete, manifest round trip and load actions (adopt, skip, reinit; with `createWithPersistence`), `onMissingProvider` through a reinit to an unregistered type. |
-| `runLifecycleConformanceSuite(name, { factory, fullTextConfig, vectorConfig })` | Closing, reopening and deleting an index: eviction on close, concurrent opens, deletes after close and with skipped sub-indexes, reinit to an unregistered type. |
-| `runFullTextConformanceSuite(name, provider, { config })` | One full-text sub-index from a `FullTextProvider`. |
-| `runFullTextMultiWordSuite(...)` | Multi-word full-text queries. |
-| `runVectorConformanceSuite(name, provider, { config })` | One vector sub-index from a `VectorProvider`. |
-| `runRrfBlendingSuite(name, { factory, config, populate, ... })` | Fusion scores (not native pass-through, strictly decreasing), sub-results, per-sub-query and top-level `topK`, top-level and per-sub-query `paths`. |
-| `runMultiInstanceConformanceSuite(...)` | Several sub-indexes of the same type on one index. |
-| `runNgramConformanceSuite(name, { factory, config })` | One n-gram sub-index (registered as `"g"`) through the `Indexer`: literal and regex matches with offsets and lines, default case sensitivity, score = match count, path scope, deletion and replacement, no match across blocks, patterns shorter than an n-gram, and `Index.search` fusion. `config` is the full sub-index config, e.g. `{ type: "ngram", store: "fts5" }`. |
-| `MemoryPersistence`, `collect`, `defined` | Test helpers. |
+| Export                                                                          | Checks                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `runKernelConformanceSuite(name, { factory, primaryConfig, secondaryConfig })`  | Binding registry, create/get/delete, manifest round trip and load actions (adopt, skip, reinit; with `createWithPersistence`), `onMissingProvider` through a reinit to an unregistered type.                                                                                                                                                                                 |
+| `runLifecycleConformanceSuite(name, { factory, fullTextConfig, vectorConfig })` | Closing, reopening and deleting an index: eviction on close, concurrent opens, deletes after close and with skipped sub-indexes, reinit to an unregistered type.                                                                                                                                                                                                             |
+| `runFullTextConformanceSuite(name, provider, { config })`                       | One full-text sub-index from a `FullTextProvider`.                                                                                                                                                                                                                                                                                                                           |
+| `runFullTextMultiWordSuite(...)`                                                | Multi-word full-text queries.                                                                                                                                                                                                                                                                                                                                                |
+| `runVectorConformanceSuite(name, provider, { config })`                         | One vector sub-index from a `VectorProvider`.                                                                                                                                                                                                                                                                                                                                |
+| `runRrfBlendingSuite(name, { factory, config, populate, ... })`                 | Fusion scores (not native pass-through, strictly decreasing), sub-results, per-sub-query and top-level `topK`, top-level and per-sub-query `paths`.                                                                                                                                                                                                                          |
+| `runMultiInstanceConformanceSuite(...)`                                         | Several sub-indexes of the same type on one index.                                                                                                                                                                                                                                                                                                                           |
+| `runNgramConformanceSuite(name, { factory, config })`                           | One n-gram sub-index (registered as `"g"`) through the `Indexer`: literal and regex matches with offsets and lines, default case sensitivity, score = match count, path scope, deletion and replacement, no match across blocks, patterns shorter than an n-gram, and `Index.search` fusion. `config` is the full sub-index config, e.g. `{ type: "ngram", store: "fts5" }`. |
+| `MemoryPersistence`, `collect`, `defined`                                       | Test helpers.                                                                                                                                                                                                                                                                                                                                                                |
 
 `IndexerFactory` is `{ create(), createWithPersistence?(persistence), cleanup?() }`. Tests that need `createWithPersistence` are skipped (and reported as skipped) without it; SQL backends implement it by reusing one database per persistence object, so a second indexer reopens what the first wrote.
 
@@ -45,7 +45,8 @@ import { miniSearchFullTextProvider } from "../src/minisearch-provider.js";
 
 const factory = {
   create: async () => createMiniSearchIndexer(),
-  createWithPersistence: async (persistence: IndexerPersistence) => createMiniSearchIndexer({ persistence }),
+  createWithPersistence: async (persistence: IndexerPersistence) =>
+    createMiniSearchIndexer({ persistence }),
 };
 
 runKernelConformanceSuite("MiniSearch + MemVector", {

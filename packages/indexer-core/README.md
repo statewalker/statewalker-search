@@ -16,19 +16,19 @@ pnpm add @statewalker/indexer-core
 
 One entry point, `@statewalker/indexer-core`. Platform-neutral (no Node or DOM APIs).
 
-| Export | For |
-| --- | --- |
-| `createPersistenceBackedIndexer({ providers, persistence? })` | An `Indexer` from a list of `ModalityProvider`s, optionally saved through `IndexerPersistence`. |
-| `createSqlIndexer({ db, dialect, onClose?, providers?, tableNaming? })` | An `Indexer` over a docs-table SQL database (DuckDB, PGlite), from a `SqlDb` and a `SqlBackedDialect`; `providers` adds modalities over the same docs table. Returns a promise. |
-| `createSqlKernelIndexer({ storage, providers })` | The SQL Indexer lifecycle over a `SqlKernelStorage` and `SqlModalityProvider`s; `createSqlIndexer` and indexer-sqlite are built on it. Returns a promise. |
-| `createCompositeIndex({ name, metadata?, bindings?, onAfterDelete?, onDeleteIndex?, onClose? })` | An `Index` over sub-index bindings, used by both builders. |
-| `createSqlFtsRetriever(opts)` / `createSqlVectorRetriever(opts)` | SQL-backed `FullTextIndex` / `VectorIndex` from a dialect. |
-| `reciprocalRankFusion(lists, topK, k = 60)` | RRF over `RankedList[]`. |
-| `matchesPrefix`, `buildPathPrefixSql`, `buildPathPrefixesSql`, `escapeLikePattern` | Path-prefix matching in memory and in SQL. |
-| `toBytes`, `singleChunk`, `readEntryBytes` | Build and read `PersistenceEntry` content. |
-| `sqlTableNaming`, `legacySqlTableNaming`, `SqlTableNaming`, `sqlDocsTableName`, `sqlFtsTableName`, `sqlVectorTableName`, `sqlVectorIndexName` | The `idx_*` table names of the SQL indexer (a storage format), and the earlier versions' scheme used to find their tables. |
-| `buildSearchFilterSql`, `embeddingToLiteral`, `ISO_639_1_LANGUAGE_NAMES` | Pieces SQL dialects share: path filter plus `topK` bind values, embedding array literal, ISO-639-1 code to language name. |
-| `compositeKey`, `sanitizePrefix`, `legacySanitizePrefix`, `validateDimensionality`, `toAsyncIterable`, `createSerialiser` | Small helpers. |
+| Export                                                                                                                                        | For                                                                                                                                                                             |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createPersistenceBackedIndexer({ providers, persistence? })`                                                                                 | An `Indexer` from a list of `ModalityProvider`s, optionally saved through `IndexerPersistence`.                                                                                 |
+| `createSqlIndexer({ db, dialect, onClose?, providers?, tableNaming? })`                                                                       | An `Indexer` over a docs-table SQL database (DuckDB, PGlite), from a `SqlDb` and a `SqlBackedDialect`; `providers` adds modalities over the same docs table. Returns a promise. |
+| `createSqlKernelIndexer({ storage, providers })`                                                                                              | The SQL Indexer lifecycle over a `SqlKernelStorage` and `SqlModalityProvider`s; `createSqlIndexer` and indexer-sqlite are built on it. Returns a promise.                       |
+| `createCompositeIndex({ name, metadata?, bindings?, onAfterDelete?, onDeleteIndex?, onClose? })`                                              | An `Index` over sub-index bindings, used by both builders.                                                                                                                      |
+| `createSqlFtsRetriever(opts)` / `createSqlVectorRetriever(opts)`                                                                              | SQL-backed `FullTextIndex` / `VectorIndex` from a dialect.                                                                                                                      |
+| `reciprocalRankFusion(lists, topK, k = 60)`                                                                                                   | RRF over `RankedList[]`.                                                                                                                                                        |
+| `matchesPrefix`, `buildPathPrefixSql`, `buildPathPrefixesSql`, `escapeLikePattern`                                                            | Path-prefix matching in memory and in SQL.                                                                                                                                      |
+| `toBytes`, `singleChunk`, `readEntryBytes`                                                                                                    | Build and read `PersistenceEntry` content.                                                                                                                                      |
+| `sqlTableNaming`, `legacySqlTableNaming`, `SqlTableNaming`, `sqlDocsTableName`, `sqlFtsTableName`, `sqlVectorTableName`, `sqlVectorIndexName` | The `idx_*` table names of the SQL indexer (a storage format), and the earlier versions' scheme used to find their tables.                                                      |
+| `buildSearchFilterSql`, `embeddingToLiteral`, `ISO_639_1_LANGUAGE_NAMES`                                                                      | Pieces SQL dialects share: path filter plus `topK` bind values, embedding array literal, ISO-639-1 code to language name.                                                       |
+| `compositeKey`, `sanitizePrefix`, `legacySanitizePrefix`, `validateDimensionality`, `toAsyncIterable`, `createSerialiser`                     | Small helpers.                                                                                                                                                                  |
 
 Types: `CompositeIndexOptions`, `PersistenceBackedIndexerOptions`, `SqlIndexerOptions`, `SqlDocsContext`, `SqlDocsModalityProvider`, `SqlKernelOptions`, `SqlKernelStorage`, `SqlKernelSubIndex`, `SqlModalityProvider`, `SubIndexSpec`, `SqlBackedDialect`, `SqlFtsDialect`, `SqlFtsRetrieverOptions`, `SqlVectorDialect`, `SqlVectorRetrieverOptions`, `SqlDb`, `RankedList`, `PathPrefixSql`, `SearchFilterSql`.
 
@@ -61,10 +61,7 @@ Fusion:
 ```ts
 import { reciprocalRankFusion } from "@statewalker/indexer-core";
 
-const fused = reciprocalRankFusion(
-  [{ results: ftsHits }, { results: vecHits, weight: 0.5 }],
-  10,
-); // ScoredItem[] sorted by fused score
+const fused = reciprocalRankFusion([{ results: ftsHits }, { results: vecHits, weight: 0.5 }], 10); // ScoredItem[] sorted by fused score
 ```
 
 ## Internals

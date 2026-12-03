@@ -5,7 +5,6 @@
 ### Minor Changes
 
 - Release of the changes since the last published version:
-  
   - @statewalker/indexer-core crosses a breaking line
 
 ### Patch Changes
@@ -18,7 +17,6 @@
 ### Minor Changes
 
 - Release of the changes since the last published version:
-  
   - @statewalker/indexer-core crosses a breaking line
 
 ### Patch Changes
@@ -37,7 +35,6 @@
 ### Minor Changes
 
 - Release of the changes since the last published version:
-  
   - @statewalker/indexer-core crosses a breaking line
 
 ### Patch Changes
@@ -73,7 +70,6 @@
 ### Patch Changes
 
 - Release of the changes since the last published version:
-  
   - @statewalker/indexer-api ^0.1.2 -> ^0.1.3
   - @statewalker/indexer-vector ^0.1.2 -> ^0.1.3
 - Updated dependencies
@@ -86,7 +82,6 @@
 ### Patch Changes
 
 - Release of the changes since the last published version:
-  
   - files changed: README.md
 - Updated dependencies
 - Updated dependencies

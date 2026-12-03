@@ -86,10 +86,10 @@ Loading a saved full-text entry with another format version throws `FlexSearchFu
 
 ### How the two in-memory engines differ
 
-| | FlexSearch | MiniSearch |
-| --- | --- | --- |
-| Matching | `tokenize: "forward"` (prefix matching), multi-word queries with `suggest: true` so partial matches are returned | `prefix: true`, `fuzzy: 0.2`; if nothing matches, retries without fuzzy, then with `combineWith: "OR"` |
-| `score` in `subResults` | rank-based: `1 - rank / hits` per query | MiniSearch relevance score |
+|                         | FlexSearch                                                                                                       | MiniSearch                                                                                             |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Matching                | `tokenize: "forward"` (prefix matching), multi-word queries with `suggest: true` so partial matches are returned | `prefix: true`, `fuzzy: 0.2`; if nothing matches, retries without fuzzy, then with `combineWith: "OR"` |
+| `score` in `subResults` | rank-based: `1 - rank / hits` per query                                                                          | MiniSearch relevance score                                                                             |
 
 In both, a sub-query with several `queries` adds up per-query scores, so blocks matching more queries rank higher. `snippet` is the whole block content. `language` is stored but not used: there is no stemming or stop-word list. Default retrieval depth is `topK = 100` per sub-query.
 
