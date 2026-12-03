@@ -18,23 +18,23 @@ Search building blocks published under `@statewalker/*`: a pluggable indexer con
  Private:       indexer-search (SearchPipeline), indexer-tests (conformance suites)
 ```
 
-| Package | What it gives you | npm |
-| --- | --- | --- |
-| [@statewalker/indexer-api](packages/indexer-api) | `Indexer`, `Index`, `SearchIndex`, `ModalityProvider` types; sub-query/sub-result helpers. | [npm](https://www.npmjs.com/package/@statewalker/indexer-api) |
-| [@statewalker/indexer-fulltext](packages/indexer-fulltext) | Full-text types, `FullTextProvider`, `newFullTextAccess`, config helpers. | [npm](https://www.npmjs.com/package/@statewalker/indexer-fulltext) |
-| [@statewalker/indexer-vector](packages/indexer-vector) | Vector types, `VectorProvider`, `newVectorAccess`, config helpers. | [npm](https://www.npmjs.com/package/@statewalker/indexer-vector) |
-| [@statewalker/indexer-ngram](packages/indexer-ngram) | N-gram / regex (grep) types, `newNgramAccess`, config helpers, `grep`. | [npm](https://www.npmjs.com/package/@statewalker/indexer-ngram) |
-| [@statewalker/indexer-core](packages/indexer-core) | Code for backend authors: composite index, RRF, persistence-backed and SQL indexer builders. | [npm](https://www.npmjs.com/package/@statewalker/indexer-core) |
-| [@statewalker/indexer-mem](packages/indexer-mem) | In-memory vector sub-index (`MemVectorIndex`) and `memVectorProvider`. | [npm](https://www.npmjs.com/package/@statewalker/indexer-mem) |
-| [@statewalker/indexer-mem-flexsearch](packages/indexer-mem-flexsearch) | In-memory indexer: FlexSearch full-text + in-memory vectors, optional persistence. | [npm](https://www.npmjs.com/package/@statewalker/indexer-mem-flexsearch) |
-| [@statewalker/indexer-mem-minisearch](packages/indexer-mem-minisearch) | In-memory indexer: MiniSearch full-text + in-memory vectors, optional persistence. | [npm](https://www.npmjs.com/package/@statewalker/indexer-mem-minisearch) |
-| [@statewalker/indexer-duckdb](packages/indexer-duckdb) | DuckDB indexer: BM25 full-text (`fts`) + HNSW vectors (`vss`). | [npm](https://www.npmjs.com/package/@statewalker/indexer-duckdb) |
-| [@statewalker/indexer-pglite](packages/indexer-pglite) | PGlite indexer: `tsvector`/GIN full-text + pgvector HNSW. | [npm](https://www.npmjs.com/package/@statewalker/indexer-pglite) |
-| [@statewalker/indexer-sqlite](packages/indexer-sqlite) | SQLite indexer: FTS5 full-text, vectors and n-gram/grep in one `Db` (Node, browser worker, Durable Object). | [npm](https://www.npmjs.com/package/@statewalker/indexer-sqlite) |
-| [@statewalker/indexer-chunker](packages/indexer-chunker) | Markdown-aware chunking before indexing. | [npm](https://www.npmjs.com/package/@statewalker/indexer-chunker) |
-| [@statewalker/content-extractors](packages/content-extractors) | Text extraction from PDF, DOCX, XLSX, HTML, Markdown, plain text. | [npm](https://www.npmjs.com/package/@statewalker/content-extractors) |
-| [@statewalker/indexer-search](packages/indexer-search) | `SearchPipeline` (expand, embed, search, rerank, cite), `weightedBlend`, query parser. | private |
-| [@statewalker/indexer-tests](packages/indexer-tests) | Vitest conformance suites that every backend runs. | private |
+| Package                                                                | What it gives you                                                                                           | npm                                                                      |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [@statewalker/indexer-api](packages/indexer-api)                       | `Indexer`, `Index`, `SearchIndex`, `ModalityProvider` types; sub-query/sub-result helpers.                  | [npm](https://www.npmjs.com/package/@statewalker/indexer-api)            |
+| [@statewalker/indexer-fulltext](packages/indexer-fulltext)             | Full-text types, `FullTextProvider`, `newFullTextAccess`, config helpers.                                   | [npm](https://www.npmjs.com/package/@statewalker/indexer-fulltext)       |
+| [@statewalker/indexer-vector](packages/indexer-vector)                 | Vector types, `VectorProvider`, `newVectorAccess`, config helpers.                                          | [npm](https://www.npmjs.com/package/@statewalker/indexer-vector)         |
+| [@statewalker/indexer-ngram](packages/indexer-ngram)                   | N-gram / regex (grep) types, `newNgramAccess`, config helpers, `grep`.                                      | [npm](https://www.npmjs.com/package/@statewalker/indexer-ngram)          |
+| [@statewalker/indexer-core](packages/indexer-core)                     | Code for backend authors: composite index, RRF, persistence-backed and SQL indexer builders.                | [npm](https://www.npmjs.com/package/@statewalker/indexer-core)           |
+| [@statewalker/indexer-mem](packages/indexer-mem)                       | In-memory vector sub-index (`MemVectorIndex`) and `memVectorProvider`.                                      | [npm](https://www.npmjs.com/package/@statewalker/indexer-mem)            |
+| [@statewalker/indexer-mem-flexsearch](packages/indexer-mem-flexsearch) | In-memory indexer: FlexSearch full-text + in-memory vectors, optional persistence.                          | [npm](https://www.npmjs.com/package/@statewalker/indexer-mem-flexsearch) |
+| [@statewalker/indexer-mem-minisearch](packages/indexer-mem-minisearch) | In-memory indexer: MiniSearch full-text + in-memory vectors, optional persistence.                          | [npm](https://www.npmjs.com/package/@statewalker/indexer-mem-minisearch) |
+| [@statewalker/indexer-duckdb](packages/indexer-duckdb)                 | DuckDB indexer: BM25 full-text (`fts`) + HNSW vectors (`vss`).                                              | [npm](https://www.npmjs.com/package/@statewalker/indexer-duckdb)         |
+| [@statewalker/indexer-pglite](packages/indexer-pglite)                 | PGlite indexer: `tsvector`/GIN full-text + pgvector HNSW.                                                   | [npm](https://www.npmjs.com/package/@statewalker/indexer-pglite)         |
+| [@statewalker/indexer-sqlite](packages/indexer-sqlite)                 | SQLite indexer: FTS5 full-text, vectors and n-gram/grep in one `Db` (Node, browser worker, Durable Object). | [npm](https://www.npmjs.com/package/@statewalker/indexer-sqlite)         |
+| [@statewalker/indexer-chunker](packages/indexer-chunker)               | Markdown-aware chunking before indexing.                                                                    | [npm](https://www.npmjs.com/package/@statewalker/indexer-chunker)        |
+| [@statewalker/content-extractors](packages/content-extractors)         | Text extraction from PDF, DOCX, XLSX, HTML, Markdown, plain text.                                           | [npm](https://www.npmjs.com/package/@statewalker/content-extractors)     |
+| [@statewalker/indexer-search](packages/indexer-search)                 | `SearchPipeline` (expand, embed, search, rerank, cite), `weightedBlend`, query parser.                      | private                                                                  |
+| [@statewalker/indexer-tests](packages/indexer-tests)                   | Vitest conformance suites that every backend runs.                                                          | private                                                                  |
 
 External `@statewalker` dependencies: `@statewalker/db-api` (runtime: `indexer-duckdb`, `indexer-pglite`, `indexer-sqlite`), `@statewalker/db-sqlite` and `@statewalker/db-sqlite-index` (runtime: `indexer-sqlite`), and in tests `@statewalker/db-duckdb-node`, `@statewalker/db-pglite`, `@statewalker/db-sqlite-node` and `@statewalker/db-sqlite-do`.
 
@@ -69,14 +69,14 @@ For one package: `pnpm --filter @statewalker/<name> <script>`.
 
 ### Commands
 
-| Command | Does |
-| --- | --- |
-| `pnpm build` | `pnpm -r run build` (tsdown, writes `dist/`) |
-| `pnpm test` | Vitest in every package under `packages/` |
-| `pnpm typecheck` | `tsc --noEmit` in every package |
-| `pnpm lint` / `pnpm lint:check` | Biome check with / without writes |
-| `pnpm format` / `pnpm format:check` | Biome format with / without writes |
-| `pnpm changeset` | Add a changeset (bump level and changelog text) |
+| Command                             | Does                                            |
+| ----------------------------------- | ----------------------------------------------- |
+| `pnpm build`                        | `pnpm -r run build` (tsdown, writes `dist/`)    |
+| `pnpm test`                         | Vitest in every package under `packages/`       |
+| `pnpm typecheck`                    | `tsc --noEmit` in every package                 |
+| `pnpm lint` / `pnpm lint:check`     | Biome check with / without writes               |
+| `pnpm format` / `pnpm format:check` | Biome format with / without writes              |
+| `pnpm changeset`                    | Add a changeset (bump level and changelog text) |
 
 ### Releases
 
@@ -84,11 +84,11 @@ Packages are published to npm from CI with changesets. After CI passes on `main`
 
 ### Files
 
-| Path | Contents |
-| --- | --- |
-| `packages/*` | Workspace packages |
+| Path                  | Contents                                   |
+| --------------------- | ------------------------------------------ |
+| `packages/*`          | Workspace packages                         |
 | `pnpm-workspace.yaml` | Workspace globs and the dependency catalog |
-| `biome.json` | Lint and format rules |
+| `biome.json`          | Lint and format rules                      |
 
 ## License
 

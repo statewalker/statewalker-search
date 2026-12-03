@@ -5,17 +5,16 @@
 ### Minor Changes
 
 - Release of the changes since the last published version:
-  
   - @statewalker/indexer-core crosses a breaking line
 
 ### Patch Changes
 
 - bdd60b1: The SQL orphan sweep no longer drops doc rows that a sub-index without a provider still references (statewalker-search#90).
-  
+
   Each Index's manifest entry now records the doc-referencing tables of each sub-index (`docTables`, from the new optional `SqlKernelStorage.docTables`). After a delete, the sweep counts the tables of every sub-index in the manifest, including one kept under `onMissingProvider: "warn"` whose modality has no provider: its recorded tables are passed to `SqlKernelStorage.afterDelete` as a new third argument, `recordedTables`. When such a sub-index has no record (an entry written before this version), the kernel skips the sweep, so it never deletes rows it cannot account for; the orphans it leaves are reclaimed by the next sweep once every provider is back.
-  
+
   Migration: entries gain the record the next time they are written (`createIndex`, a reinit) or opened with `getIndex`. No data is moved.
-  
+
   Rollback: earlier versions ignore the extra field and keep their old sweep, so on those versions the bug can still occur under `onMissingProvider: "warn"`.
 - Updated dependencies [bdd60b1]
   - @statewalker/indexer-core@0.4.0
@@ -36,7 +35,6 @@
 ### Minor Changes
 
 - Release of the changes since the last published version:
-  
   - @statewalker/indexer-core crosses a breaking line
 
 ### Patch Changes
@@ -77,7 +75,6 @@
 ### Patch Changes
 
 - Release of the changes since the last published version:
-  
   - files changed: dist/dialect.js, dist/dialect.js.map, src/dialect.ts
 - Updated dependencies
 - Updated dependencies
@@ -91,22 +88,19 @@
 ### Minor Changes
 
 - dedfa8d: `createPGLiteIndexer({ db })` now takes a `@statewalker/db-api` `Db` (from `@statewalker/db-pglite`) instead of a `PGlite`. The caller loads the vector extension and owns the database: the indexer no longer creates or closes it. `@electric-sql/pglite` and `@electric-sql/pglite-pgvector` are no longer dependencies; install `@statewalker/db-pglite` and `@electric-sql/pglite-pgvector` yourself. Breaking.
-  
+
   Migration:
-  
+
   ```ts
   import { vector } from "@electric-sql/pglite-pgvector";
   import { newPgliteDb } from "@statewalker/db-pglite";
   import { createPGLiteIndexer } from "@statewalker/indexer-pglite";
-  
-  // was: createPGLiteIndexer()  (in-memory; the indexer closed the PGlite)
+    // was: createPGLiteIndexer()  (in-memory; the indexer closed the PGlite)
   const db = await newPgliteDb({ extensions: { vector } });
-  
-  // was: createPGLiteIndexer({ db: await PGlite.create({ dataDir, extensions: { vector } }) })
+    // was: createPGLiteIndexer({ db: await PGlite.create({ dataDir, extensions: { vector } }) })
   // An existing PGlite instance can no longer be passed; use `path` where you used `dataDir`:
   // const db = await newPgliteDb({ path: dataDir, extensions: { vector } });
-  
-  const indexer = await createPGLiteIndexer({ db });
+    const indexer = await createPGLiteIndexer({ db });
   // ...
   await indexer.close();
   await db.close(); // the indexer no longer closes the database
@@ -126,7 +120,6 @@
 ### Patch Changes
 
 - Release of the changes since the last published version:
-  
   - files changed: README.md
 - Updated dependencies
 - Updated dependencies

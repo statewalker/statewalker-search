@@ -18,12 +18,12 @@ One entry point, `@statewalker/indexer-chunker`. No dependencies; runs anywhere.
 
 `chunkMarkdown(text, options): Chunk[]` with `ChunkOptions`:
 
-| Option | Default | Meaning |
-| --- | --- | --- |
-| `targetChars` | required | Target chunk size in characters; a positive integer. |
-| `overlap` | `0` | Characters repeated at the start of the next chunk; an integer, `0 <= overlap < targetChars`. |
-| `windowFraction` | `0.5` | Search window before the target, as a fraction of `targetChars`. |
-| `decayFactor` | `0.5` | How strongly distance from the target lowers a break point's score. |
+| Option           | Default  | Meaning                                                                                       |
+| ---------------- | -------- | --------------------------------------------------------------------------------------------- |
+| `targetChars`    | required | Target chunk size in characters; a positive integer.                                          |
+| `overlap`        | `0`      | Characters repeated at the start of the next chunk; an integer, `0 <= overlap < targetChars`. |
+| `windowFraction` | `0.5`    | Search window before the target, as a fraction of `targetChars`.                              |
+| `decayFactor`    | `0.5`    | How strongly distance from the target lowers a break point's score.                           |
 
 `Chunk` is `{ index, content, startPos, endPos }` (`endPos` exclusive, never past the end of the text).
 
@@ -37,9 +37,11 @@ Chunk a document and index each chunk as a block:
 import { chunkMarkdown } from "@statewalker/indexer-chunker";
 
 const chunks = chunkMarkdown(markdown, { targetChars: 2000, overlap: 200 });
-await fts.get(index).addDocument(
-  chunks.map((c) => ({ path: "/docs/guide", blockId: String(c.index), content: c.content })),
-);
+await fts
+  .get(index)
+  .addDocument(
+    chunks.map((c) => ({ path: "/docs/guide", blockId: String(c.index), content: c.content })),
+  );
 ```
 
 Use the building blocks for your own strategy:

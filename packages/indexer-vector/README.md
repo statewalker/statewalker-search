@@ -29,9 +29,9 @@ setVectorConfig(params, "semantic", { dimensionality: 384, model: "all-MiniLM-L6
 const index = await indexer.createIndex(params);
 
 const vec = newVectorAccess("semantic");
-await vec.get(index).addDocument([
-  { path: "/docs/a", blockId: "1", embedding: await embed("hello world") },
-]);
+await vec
+  .get(index)
+  .addDocument([{ path: "/docs/a", blockId: "1", embedding: await embed("hello world") }]);
 
 const request = { topK: 10 };
 vec.setQuery(request, { embeddings: [await embed("hello")], topK: 50 });

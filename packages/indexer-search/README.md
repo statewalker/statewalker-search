@@ -14,10 +14,10 @@ Application-side search orchestration over any `Index` from `@statewalker/indexe
 
 Inside this workspace add `"@statewalker/indexer-search": "workspace:^"`. Its `exports` point at TypeScript sources (`./src/index.ts`, `./src/utils/index.ts`), so consumers need a TypeScript-aware bundler or test runner.
 
-| Import | Gives |
-| --- | --- |
-| `@statewalker/indexer-search` | `SearchPipeline`, `weightedBlend`, `blendWithReranker`, `DEFAULT_BLEND_TIERS`, `createMockExpander`, `createMockReranker`, `createMockCitationBuilder`, and types (`PipelineConfig`, `PipelineEntry`, `BuildRequestContext`, `QueryExpanderFn`, `RerankerFn`, `CitationBuilderFn`, ...). |
-| `@statewalker/indexer-search/utils` | `parseStructuredQuery`, `validateLexQuery`, `validateSemanticQuery`, `extractIntentTerms`, `selectBestChunk`. |
+| Import                              | Gives                                                                                                                                                                                                                                                                                    |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@statewalker/indexer-search`       | `SearchPipeline`, `weightedBlend`, `blendWithReranker`, `DEFAULT_BLEND_TIERS`, `createMockExpander`, `createMockReranker`, `createMockCitationBuilder`, and types (`PipelineConfig`, `PipelineEntry`, `BuildRequestContext`, `QueryExpanderFn`, `RerankerFn`, `CitationBuilderFn`, ...). |
+| `@statewalker/indexer-search/utils` | `parseStructuredQuery`, `validateLexQuery`, `validateSemanticQuery`, `extractIntentTerms`, `selectBestChunk`.                                                                                                                                                                            |
 
 Commands: `pnpm --filter @statewalker/indexer-search test` (Vitest), `typecheck`, `build`.
 
