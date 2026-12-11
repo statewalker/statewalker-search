@@ -1,5 +1,15 @@
 # @statewalker/indexer-ngram
 
+## 0.2.1
+
+### Patch Changes
+
+- Release of the changes since the last published version:
+  
+  - files changed: README.md, dist/access.d.ts, dist/access.d.ts.map, dist/access.js, dist/config.d.ts, 10 more
+- Updated dependencies
+  - @statewalker/indexer-api@0.1.6
+
 ## 0.2.0
 
 ### Minor Changes
