@@ -1,5 +1,15 @@
 # @statewalker/indexer-vector
 
+## 0.1.7
+
+### Patch Changes
+
+- Release of the changes since the last published version:
+  
+  - files changed: README.md, dist/access.d.ts, dist/access.d.ts.map, dist/access.js, dist/config.d.ts, 9 more
+- Updated dependencies
+  - @statewalker/indexer-api@0.1.6
+
 ## 0.1.6
 
 ### Patch Changes

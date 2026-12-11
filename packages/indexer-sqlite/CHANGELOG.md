@@ -1,5 +1,23 @@
 # @statewalker/indexer-sqlite
 
+## 0.4.1
+
+### Patch Changes
+
+- Release of the changes since the last published version:
+  
+  - files changed: dist/block-ids.d.ts, dist/block-ids.d.ts.map, dist/block-ids.js, dist/create-sqlite-indexer.d.ts, dist/create-sqlite-indexer.d.ts.map, 20 more
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @statewalker/indexer-api@0.1.6
+  - @statewalker/indexer-core@0.4.1
+  - @statewalker/indexer-fulltext@0.1.7
+  - @statewalker/indexer-ngram@0.2.1
+  - @statewalker/indexer-vector@0.1.7
+
 ## 0.4.0
 
 ### Minor Changes
