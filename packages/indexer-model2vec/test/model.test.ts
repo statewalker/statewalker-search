@@ -58,7 +58,7 @@ describe("the vectors", () => {
       cutWordsAt: 100,
       added: [
         [0, 2],
-        [199, 12],
+        [200, 12],
       ],
     });
     expect(await wrongVectors(await openModel(memorySource(files).source), multilingual)).toEqual(

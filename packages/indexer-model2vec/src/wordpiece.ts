@@ -6,7 +6,8 @@ export interface Tokenizer {
 }
 
 const CONTROL = /[\p{Cc}\p{Cf}\p{Cn}\p{Co}\p{Cs}]/u;
-const SPACE = /\s/u;
+// but the three JavaScript counts as spaces and BERT drops: a word goes on after them
+const SPACE = /[^\S\v\f\uFEFF]/u;
 // BERT's: every ASCII sign too ("$", "+", "`"), which Unicode counts as symbols
 const PUNCTUATION = /[!-/:-@[-`{-~\p{P}]/u;
 const CHINESE =
