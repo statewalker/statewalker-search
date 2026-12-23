@@ -8,7 +8,7 @@
 // A scale for each row, not one for the table: rows differ much in length, and the short ones
 // (the frequent words) would keep two or three bits of the eight.
 
-export const FORMAT = "model2vec-int8/1";
+export const FORMAT = "model2vec-int8/2";
 
 export interface FilePart {
   file: string;
@@ -31,10 +31,13 @@ export interface WordPieceConfig {
   lowercase: boolean;
   /** What starts a piece that continues a word. */
   prefix: string;
+  /** Words are cut in parts of this many characters, each a word of its own. */
+  cutWordsAt?: number;
   /** A longer word is unknown. */
   maxWordChars: number;
-  /** Tokens found in the text as they are, before anything else, and their ids. */
-  special: Record<string, number>;
+  /** The tokens found in the text as they are, before anything else, as runs of ids: the first one
+   * and how many (`[UNK]`; the 30,000 Chinese and Japanese words of a multilingual model). */
+  added: [first: number, count: number][];
 }
 
 export interface ModelManifest {

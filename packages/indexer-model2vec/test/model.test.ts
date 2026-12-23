@@ -8,8 +8,10 @@ import { embedFn, NoKnownTokenError, openModel } from "../src/index.js";
 import { folderSource } from "../src/node.js";
 import { type Fixture, memorySource, published, wrongVectors } from "./checks.js";
 import json from "./fixtures/tiny.json" with { type: "json" };
+import jsonMultilingual from "./fixtures/tiny-multilingual.json" with { type: "json" };
 
 const fixture = json as unknown as Fixture;
+const multilingual = jsonMultilingual as unknown as Fixture;
 
 describe("a converted model", () => {
   it("says what it was made from, and cuts its table in files of whole rows", async () => {
@@ -29,6 +31,12 @@ describe("a converted model", () => {
     const model = published(fixture);
     const tokenizer = { ...(model.tokenizer as object), model: { type: "Unigram" } };
     await expect(convertModel({ ...model, tokenizer })).rejects.toThrow(/not supported: Unigram/);
+    const { added_tokens } = model.tokenizer as { added_tokens: object[] };
+    const stripped = {
+      ...(model.tokenizer as object),
+      added_tokens: [{ ...added_tokens[0], lstrip: true }],
+    };
+    await expect(convertModel({ ...model, tokenizer: stripped })).rejects.toThrow(/is lstrip/);
   });
 
   it("keeps every token as it is, line ends and backslashes too", () => {
@@ -41,6 +49,21 @@ describe("the vectors", () => {
   it("are the Python library's, in any language, with code and emoji", async () => {
     const { files } = await convertModel(published(fixture));
     expect(await wrongVectors(await openModel(memorySource(files).source), fixture)).toEqual([]);
+  });
+
+  it("are the Python library's with a multilingual model, its Chinese and Japanese words too", async () => {
+    const { files, manifest } = await convertModel(published(multilingual));
+    expect(manifest.tokenizer).toMatchObject({
+      stripAccents: false,
+      cutWordsAt: 100,
+      added: [
+        [0, 2],
+        [199, 12],
+      ],
+    });
+    expect(await wrongVectors(await openModel(memorySource(files).source), multilingual)).toEqual(
+      [],
+    );
   });
 
   it("count the whole of a text when the model has no limit", async () => {

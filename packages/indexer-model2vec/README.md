@@ -33,11 +33,13 @@ pnpm add @statewalker/indexer-model2vec
 take, or a folder that holds `config.json`, `tokenizer.json` and `model.safetensors`:
 
 ```sh
-pnpm run convert minishlab/potion-base-8M <commit> ./models/potion-base-8M
+pnpm run convert minishlab/blink-multilingual-64M 6107aafa513a61d25f7604a2f392f1c0caeca0c9 ./models/multilingual
+pnpm run convert minishlab/blink-8M ba7762055430a762ddaa820f27ce1595a8832783 ./models/english
 ```
 
 The result is `manifest.json`, the vocabulary and the table of vectors, in files of at most 25 MB
-(what Cloudflare takes as an asset). potion-base-8M goes from 30 MB to 7.9 MB.
+(what Cloudflare takes as an asset). blink-multilingual-64M goes from 256 MB to
+67 MB, and blink-8M from 31 MB to 8 MB.
 
 **Open it where it is.** `openModel` takes a `ModelSource`, one function that reads a file or a part
 of it. Over HTTP:
@@ -59,7 +61,7 @@ const httpSource = (base: string): ModelSource => ({
       : bytes;
   },
 });
-const model = await openModel(httpSource("https://example.com/models/potion-base-8M/"));
+const model = await openModel(httpSource("https://example.com/models/multilingual/"));
 ```
 
 **Name the model in the index.** Vectors of two models can't be compared. `model.id` holds the name
@@ -81,7 +83,7 @@ import {
 } from "@statewalker/indexer-sqlite";
 import { newVectorAccess, setVectorConfig } from "@statewalker/indexer-vector";
 
-const model = await openModel(folderSource("./models/potion-base-8M"));
+const model = await openModel(folderSource("./models/multilingual"));
 const embed = embedFn(model);
 
 const indexer = await createSqliteIndexer({
@@ -114,17 +116,23 @@ Leave such a block out of the vector sub-index; full text still finds it.
 ## Internals
 
 - **Same vectors as the Python library.** The tests compare with vectors made by model2vec 0.13.0
-  from a small model cut from potion-base-8M (`test/fixtures/tiny.json`), in Node.js, in workerd,
-  and in a browser when the machine has Chrome or Chromium. Vectors are kept as 8-bit integers with
-  one scale for each token.
+  from two small models cut from potion-base-8M and blink-multilingual-64M (`test/fixtures/`), in
+  Node.js, in workerd, and in a browser when the machine has Chrome or Chromium. The whole blink
+  models were compared once on 1,899 texts in 15 languages: every cosine was above 0.9999.
+  Vectors are kept as 8-bit integers with one scale for each token.
 - **Memory.** The vocabulary is read at once and the vectors in pages of 64 KB, as texts need them;
-  `cacheBytes` bounds the pages kept. With potion-base-8M (29,528 tokens, 256 dimensions) in
-  Node.js 24: open in about 20 ms with 2.3 MB, then 1,000 blocks of about 800 characters in 0.55 s
-  with 10.3 MB in all, or in 2 s with 7.3 MB when `cacheBytes` is 1 MB. `pnpm run measure <folder>`
-  measures a model.
-- **Models it reads.** Those with a BERT tokenizer (WordPiece); checked with potion-base-8M.
-  `convertModel` refuses any other with an error that names the tokenizer's parts, such as
-  `This tokenizer is not supported: Unigram, …`. The multilingual models are among those refused.
+  `cacheBytes` (16 MB) bounds the pages kept. In Node.js 24, `pnpm run measure <folder>`, with
+  blocks of about 800 characters whose words come from all over the vocabulary:
+
+  | Model                  | Tokens  | Files | Open   | 1,000 blocks | Memory after |
+  | ---------------------- | ------- | ----- | ------ | ------------ | ------------ |
+  | blink-multilingual-64M | 250,000 | 67 MB | 130 ms | 0.4 s        | 44 MB        |
+  | blink-8M               | 30,000  | 8 MB  | 20 ms  | 0.4 s        | 11 MB        |
+
+- **Models it reads.** Those with a BERT tokenizer (WordPiece), such as blink-8M,
+  blink-multilingual-64M and potion-base-8M. `convertModel` refuses any other with an error that
+  names the tokenizer's parts, such as `This tokenizer is not supported: Unigram, …` for
+  potion-multilingual-128M.
 - **Dependencies.** `@statewalker/indexer-api`, for the `EmbedFn` type only.
 
 ## License
