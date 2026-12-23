@@ -1,5 +1,21 @@
 # @statewalker/indexer-mem
 
+## 0.5.1
+
+### Patch Changes
+
+- Release of the changes since the last published version:
+  
+  - files changed: dist/mem-block-store.d.ts, dist/mem-block-store.d.ts.map, dist/mem-block-store.js, dist/mem-block-store.js.map, dist/mem-full-text-index.d.ts, 11 more
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @statewalker/indexer-api@0.1.6
+  - @statewalker/indexer-core@0.4.1
+  - @statewalker/indexer-fulltext@0.1.7
+  - @statewalker/indexer-vector@0.1.7
+
 ## 0.5.0
 
 ### Minor Changes
