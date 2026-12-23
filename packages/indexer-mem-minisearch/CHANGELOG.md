@@ -1,5 +1,21 @@
 # @statewalker/indexer-mem-minisearch
 
+## 0.5.1
+
+### Patch Changes
+
+- Release of the changes since the last published version:
+  
+  - files changed: README.md, dist/index.js, dist/minisearch-full-text-index.d.ts, dist/minisearch-full-text-index.d.ts.map, dist/minisearch-full-text-index.js, 7 more
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @statewalker/indexer-api@0.1.6
+  - @statewalker/indexer-core@0.4.1
+  - @statewalker/indexer-fulltext@0.1.7
+  - @statewalker/indexer-mem@0.5.1
+
 ## 0.5.0
 
 ### Minor Changes

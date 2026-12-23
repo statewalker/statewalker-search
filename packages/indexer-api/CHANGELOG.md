@@ -1,5 +1,13 @@
 # @statewalker/indexer-api
 
+## 0.1.6
+
+### Patch Changes
+
+- Release of the changes since the last published version:
+  
+  - files changed: README.md, dist/contract/access.d.ts, dist/contract/access.d.ts.map, dist/contract/access.js, dist/contract/helpers.d.ts, 13 more
+
 ## 0.1.5
 
 ### Patch Changes

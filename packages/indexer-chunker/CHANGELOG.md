@@ -1,5 +1,13 @@
 # @statewalker/indexer-chunker
 
+## 0.2.1
+
+### Patch Changes
+
+- Release of the changes since the last published version:
+  
+  - files changed: README.md, dist/break-points.d.ts, dist/break-points.d.ts.map, dist/break-points.js, dist/chunk-markdown.d.ts, 10 more
+
 ## 0.2.0
 
 ### Minor Changes
