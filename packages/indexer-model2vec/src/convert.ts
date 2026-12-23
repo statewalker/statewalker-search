@@ -71,7 +71,7 @@ export async function convertModel(
     dimensions,
     rows,
     normalize: model.config.normalize ?? false,
-    maxTokens: model.config.max_length ?? 512,
+    maxTokens: model.config.max_length === undefined ? 512 : model.config.max_length,
     medianTokenChars: lengths[Math.floor(lengths.length / 2)] ?? 1,
     ...(unknown !== undefined ? { unknown } : {}),
     tokenizer,

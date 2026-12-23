@@ -23,7 +23,8 @@ export function newWordPiece(
   vocabulary.forEach((token, id) => {
     if (token) ids.set(token, id);
   });
-  const special = Object.keys(config.special).sort((a, b) => b.length - a.length);
+  const specialIds = new Map(Object.entries(config.special));
+  const special = [...specialIds.keys()].sort((a, b) => b.length - a.length);
   const specials = special.length ? new RegExp(`(${special.map(escaped).join("|")})`) : undefined;
 
   /** The words of `text`, normalized, each sign a word of its own. */
@@ -78,7 +79,7 @@ export function newWordPiece(
     encode(text) {
       const out: number[] = [];
       for (const part of specials ? text.split(specials) : [text]) {
-        const id = config.special[part];
+        const id = specialIds.get(part);
         if (id !== undefined && part) out.push(id);
         else for (const word of words(part)) pieces(word, out);
       }

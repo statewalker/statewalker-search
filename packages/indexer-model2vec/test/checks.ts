@@ -1,17 +1,19 @@
 // What the package promises, checked with no test library, so that Node, workerd and a browser run
 // the same (hosts.test.ts): it answers what does not hold.
 //
-// The fixture is a small model cut from potion-base-8M (the 216 tokens its texts use, 64
+// The fixture is a small model cut from potion-base-8M (the 218 tokens its texts use, 64
 // dimensions), and the vectors the Python library (model2vec 0.13.0) gives with it.
 
 import { convertModel } from "../src/convert.js";
 import { type EmbeddingModel, type ModelSource, openModel } from "../src/index.js";
 
 export interface Fixture {
-  config: { normalize: boolean; max_length: number };
+  config: { normalize: boolean; max_length: number | null };
   tokenizer: unknown;
   safetensors: string;
   texts: { text: string; vector: number[] }[];
+  /** A long text's vector when the model has no limit (`max_length` null). */
+  unlimited: { text: string; vector: number[] };
 }
 
 export const published = (fixture: Fixture) => ({

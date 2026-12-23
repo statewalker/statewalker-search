@@ -14,11 +14,11 @@ const fixture = json as unknown as Fixture;
 describe("a converted model", () => {
   it("says what it was made from, and cuts its table in files of whole rows", async () => {
     const { manifest, files } = await convertModel(published(fixture), { maxFileBytes: 5000 });
-    expect(manifest).toMatchObject({ name: "tiny", revision: "r1", rows: 216, dimensions: 64 });
+    expect(manifest).toMatchObject({ name: "tiny", revision: "r1", rows: 218, dimensions: 64 });
     expect(manifest.table.map((t) => [t.row, t.rows, t.bytes])).toEqual([
       [0, 73, 4964],
       [73, 73, 4964],
-      [146, 70, 4760],
+      [146, 72, 4896],
     ]);
     for (const part of [...manifest.table, manifest.vocabulary])
       expect(files.get(part.file)?.length).toBe(part.bytes);
@@ -41,6 +41,19 @@ describe("the vectors", () => {
   it("are the Python library's, in any language, with code and emoji", async () => {
     const { files } = await convertModel(published(fixture));
     expect(await wrongVectors(await openModel(memorySource(files).source), fixture)).toEqual([]);
+  });
+
+  it("count the whole of a text when the model has no limit", async () => {
+    const model = published(fixture);
+    const { files } = await convertModel({
+      ...model,
+      config: { ...model.config, max_length: null },
+    });
+    const opened = await openModel(memorySource(files).source);
+    const { unlimited } = fixture;
+    expect(await wrongVectors(opened, { ...fixture, texts: [unlimited] })).toEqual([]);
+    const limited = await openModel(memorySource((await convertModel(model)).files).source);
+    expect(await wrongVectors(limited, { ...fixture, texts: [unlimited] })).toHaveLength(1);
   });
 
   it("are the same from a folder", async () => {

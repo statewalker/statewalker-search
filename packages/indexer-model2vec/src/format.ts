@@ -48,8 +48,8 @@ export interface ModelManifest {
   /** Whether a vector's length is 1. */
   normalize: boolean;
   /** Only the first tokens of a text count: the text's first `maxTokens` × `medianTokenChars`
-   * characters, then its first `maxTokens` known tokens. */
-  maxTokens: number;
+   * characters, then its first `maxTokens` tokens, known or not. All of it when null. */
+  maxTokens: number | null;
   medianTokenChars: number;
   /** The token that stands for an unknown word: it has no vector. */
   unknown?: number;

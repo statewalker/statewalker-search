@@ -34,7 +34,8 @@ export async function openModel(
   const manifest = JSON.parse(await text("manifest.json")) as ModelManifest;
   if (manifest.format !== FORMAT)
     throw new Error(`Not a model of the format ${FORMAT}: ${manifest.format}`);
-  const { unknown, maxTokens, dimensions } = manifest;
+  const { unknown, dimensions } = manifest;
+  const maxTokens = manifest.maxTokens ?? Number.POSITIVE_INFINITY;
   const vocabulary = decodeVocabulary(await text(manifest.vocabulary.file));
   const tokenizer = newWordPiece(vocabulary, manifest.tokenizer, unknown);
   const table = newTable(source, manifest, cacheBytes);
@@ -47,8 +48,8 @@ export async function openModel(
     async embed(text) {
       const ids = tokenizer
         .encode(startOf(text, maxChars))
-        .filter((id) => id !== unknown)
-        .slice(0, maxTokens);
+        .slice(0, maxTokens)
+        .filter((id) => id !== unknown);
       if (!ids.length) return undefined;
       const sum = await table.sum(ids);
       const length = Math.sqrt(sum.reduce((all, x) => all + x * x, 0));
