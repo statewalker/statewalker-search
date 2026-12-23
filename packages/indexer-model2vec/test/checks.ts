@@ -1,8 +1,9 @@
 // What the package promises, checked with no test library, so that Node, workerd and a browser run
 // the same (hosts.test.ts): it answers what does not hold.
 //
-// The fixture is a small model cut from potion-base-8M (the 218 tokens its texts use, 64
-// dimensions), and the vectors the Python library (model2vec 0.13.0) gives with it.
+// The fixtures are two small models, of some 200 tokens and 64 dimensions, cut from potion-base-8M
+// (tiny.json) and blink-multilingual-64M (tiny-multilingual.json), and the vectors the Python
+// library (model2vec 0.13.0) gives with them.
 
 import { convertModel } from "../src/convert.js";
 import { type EmbeddingModel, type ModelSource, openModel } from "../src/index.js";
@@ -64,7 +65,11 @@ export async function wrongVectors(model: EmbeddingModel, fixture: Fixture): Pro
   return wrong;
 }
 
-export async function check(fixture: Fixture): Promise<string[]> {
-  const { files } = await convertModel(published(fixture), { maxFileBytes: 5000 });
-  return wrongVectors(await openModel(memorySource(files).source), fixture);
+export async function check(...fixtures: Fixture[]): Promise<string[]> {
+  const wrong: string[] = [];
+  for (const fixture of fixtures) {
+    const { files } = await convertModel(published(fixture), { maxFileBytes: 5000 });
+    wrong.push(...(await wrongVectors(await openModel(memorySource(files).source), fixture)));
+  }
+  return wrong;
 }

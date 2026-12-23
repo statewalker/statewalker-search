@@ -88,15 +88,23 @@ function readTokenizer(json: Json): {
   tokenizer: WordPieceConfig;
 } {
   const { model, normalizer, pre_tokenizer, added_tokens = [] } = json;
-  const kinds = [model?.type, normalizer?.type, pre_tokenizer?.type].join(", ");
-  if (kinds !== "WordPiece, BertNormalizer, BertPreTokenizer")
+  const splits: Json[] =
+    pre_tokenizer?.type === "Sequence" ? pre_tokenizer.pretokenizers : [pre_tokenizer];
+  const kinds = [model?.type, normalizer?.type, ...splits.map((s) => s?.type)].join(", ");
+  if (!/^WordPiece, BertNormalizer, BertPreTokenizer(, FixedLength)?$/.test(kinds))
     throw new Error(`This tokenizer is not supported: ${kinds}`);
   const tokens: string[] = [];
-  const special: Record<string, number> = {};
   for (const [token, id] of Object.entries<number>(model.vocab)) tokens[id] = token;
-  for (const { content, id } of added_tokens) {
+  const added: [number, number][] = [];
+  for (const token of [...added_tokens].sort((a, b) => a.id - b.id)) {
+    const { content, id } = token;
+    for (const option of ["normalized", "lstrip", "rstrip", "single_word"])
+      if (token[option])
+        throw new Error(`This tokenizer is not supported: ${content} is ${option}`);
     tokens[id] = content;
-    special[content] = id;
+    const last = added.at(-1);
+    if (last && last[0] + last[1] === id) last[1]++;
+    else added.push([id, 1]);
   }
   return {
     tokens: Array.from(tokens, (t) => t ?? ""),
@@ -108,8 +116,9 @@ function readTokenizer(json: Json): {
       stripAccents: normalizer.strip_accents ?? normalizer.lowercase,
       lowercase: normalizer.lowercase,
       prefix: model.continuing_subword_prefix,
+      ...(splits[1] ? { cutWordsAt: splits[1].length } : {}),
       maxWordChars: model.max_input_chars_per_word,
-      special,
+      added,
     },
   };
 }

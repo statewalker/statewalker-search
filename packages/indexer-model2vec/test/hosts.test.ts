@@ -24,14 +24,14 @@ async function bundled(contents: string): Promise<string> {
   });
   return outputFiles[0]?.text ?? "";
 }
-const IMPORTS = `import { check } from "./checks.ts"; import fixture from "./fixtures/tiny.json";`;
+const IMPORTS = `import { check } from "./checks.ts"; import tiny from "./fixtures/tiny.json"; import multilingual from "./fixtures/tiny-multilingual.json";`;
 
 it("gives the same vectors in workerd", async () => {
   const mf = new Miniflare({
     modules: true,
     compatibilityDate: "2026-01-01",
     script: await bundled(
-      `${IMPORTS} export default { fetch: async () => Response.json(await check(fixture)) };`,
+      `${IMPORTS} export default { fetch: async () => Response.json(await check(tiny, multilingual)) };`,
     ),
   });
   try {
@@ -53,7 +53,7 @@ it.skipIf(!CHROME)(
         r.fulfill({ body: "<p>", contentType: "text/html" }),
       );
       await page.goto("http://localhost/");
-      const script = await bundled(`${IMPORTS} globalThis.checked = check(fixture);`);
+      const script = await bundled(`${IMPORTS} globalThis.checked = check(tiny, multilingual);`);
       await page.addScriptTag({ content: script, type: "module" });
       await page.waitForFunction(() => "checked" in globalThis);
       expect(
