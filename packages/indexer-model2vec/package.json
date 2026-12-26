@@ -1,6 +1,6 @@
 {
   "name": "@statewalker/indexer-model2vec",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": false,
   "type": "module",
   "description": "Text embeddings from model2vec models in plain TypeScript, with no language model and no network: an EmbedFn for vector sub-indexes.",
