@@ -1,5 +1,21 @@
 # @statewalker/indexer-pglite
 
+## 0.6.1
+
+### Patch Changes
+
+- Release of the changes since the last published version:
+  
+  - files changed: dist/dialect.js, dist/index.js, dist/pglite-indexer.d.ts, dist/pglite-indexer.d.ts.map, dist/pglite-indexer.js
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+- Updated dependencies
+  - @statewalker/indexer-api@0.1.6
+  - @statewalker/indexer-core@0.4.1
+  - @statewalker/indexer-fulltext@0.1.7
+  - @statewalker/indexer-vector@0.1.7
+
 ## 0.6.0
 
 ### Minor Changes

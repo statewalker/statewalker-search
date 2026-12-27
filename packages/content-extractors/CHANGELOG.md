@@ -1,5 +1,14 @@
 # @statewalker/content-extractors
 
+## 0.4.0
+
+### Minor Changes
+
+- Release of the changes since the last published version:
+  
+  - unpdf ^1.8.1 -> ^2.2.3
+  - files changed: README.md, dist/collect-bytes.d.ts, dist/collect-bytes.d.ts.map, dist/collect-bytes.js, dist/extractor-registry.d.ts, 43 more
+
 ## 0.3.0
 
 ### Minor Changes
